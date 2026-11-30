@@ -5,732 +5,366 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ALMONTAΛZEM</title>
-
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;width:100%;min-height:100%;overflow-x:hidden}
-body{background:#071329;color:#fff;font-family:Arial,sans-serif;padding-bottom:80px}
+html,body{margin:0;width:100%;min-height:100%;overflow-x:hidden}
+body{background:#071329;color:#fff;font-family:Arial,sans-serif;padding-bottom:85px}
+:root{--gold:#f3c969;--blue:#3288ff;--purple:#9065ed;--panel:#101f3b;--muted:#aab7cf}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-
-.auth-page{
- min-height:100vh;padding:20px 14px 35px;
- background:radial-gradient(circle at 15% 25%,#1689e9 0,transparent 35%),linear-gradient(145deg,#061747,#0754b9 60%,#071a48)
+.container{width:min(1100px,94%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 3%;border-bottom:1px solid #ffffff15}
+.logo{font-size:23px;font-weight:900;color:var(--gold)}
+.small{color:var(--muted);font-size:13px;line-height:1.7}
+.card{background:linear-gradient(145deg,#132746,#0d1a32);border:1px solid #ffffff12;border-radius:20px;padding:20px;margin:14px 0}
+h1,h2,h3,p{margin-top:0}
+button.primary{border:0;border-radius:12px;padding:13px 20px;color:#071329;font-weight:bold;background:linear-gradient(100deg,var(--gold),#ffe5a0)}
+button.secondary{border:1px solid #ffffff25;border-radius:12px;padding:12px 18px;color:white;background:#ffffff0c}
+input,select{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #ffffff25;background:#09172d;color:white;outline:none}
+.auth{max-width:430px;margin:55px auto}
+.auth h1{text-align:center;color:var(--gold)}
+.auth button{width:100%;margin-top:10px}
+.hero{background:linear-gradient(120deg,#173c70,#30265d,#152746);border-radius:22px;padding:25px;margin:20px 0}
+.hero h1{font-size:27px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:#ffffff0c;padding:17px;border-radius:16px;text-align:center}
+.stat strong{display:block;font-size:25px;color:var(--gold)}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.skill{background:#142847;border:1px solid #ffffff12;border-radius:17px;padding:18px;text-align:center;cursor:pointer}
+.skill span{font-size:27px;display:block;margin-bottom:8px}
+.skill:hover{border-color:var(--gold)}
+.progress{height:9px;background:#ffffff18;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple))}
+nav{position:fixed;bottom:0;right:0;left:0;background:#09162bea;backdrop-filter:blur(12px);border-top:1px solid #ffffff18;display:flex;justify-content:space-around;padding:12px 5px;z-index:10}
+nav button{border:0;background:none;color:#aab7cf;font-size:12px}
+nav button.active{color:var(--gold)}
+nav span{display:block;font-size:20px;margin-bottom:4px}
+.section-title{margin:25px 0 12px}
+.word{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.choice{width:100%;margin:7px 0;text-align:right}
+.notice{padding:12px;border-radius:12px;background:#ffffff0c;margin:10px 0;color:var(--muted)}
+@media(max-width:600px){
+ .skills{grid-template-columns:repeat(2,1fr)}
+ .stats{grid-template-columns:repeat(3,1fr)}
+ .stat{padding:12px 5px}
+ .stat strong{font-size:20px}
+ .hero h1{font-size:23px}
 }
-.auth-top{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center}
-.auth-logo{font-size:30px;font-weight:900}
-.auth-logo span{color:#ffd45e}
-.auth-card{background:#fff;color:#10234c;border-radius:22px;padding:24px;width:100%;max-width:470px;margin:35px auto;box-shadow:0 15px 40px #00143c66;border:3px solid #f4d276}
-.auth-card h1{text-align:center;font-size:26px;margin:5px}
-.subtitle{text-align:center;color:#526487;line-height:1.7}
-.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0}
-.auth-tab{padding:12px;border:1px solid #174eaa;border-radius:12px;background:#fff;color:#174eaa;font-weight:bold}
-.auth-tab.active{background:#1252b6;color:#fff}
-.auth-field{margin:13px 0}
-.auth-field label{display:block;margin-bottom:7px;font-weight:bold}
-.auth-field input,.auth-field select{width:100%;padding:13px;border:1px solid #cbd5e8;border-radius:12px;background:#f8faff;color:#10234c}
-.primary-auth{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(90deg,#ffdc69,#f5ae19);color:#182449;font-weight:bold;font-size:17px;margin-top:8px}
-.google-auth{width:100%;padding:13px;margin-top:13px;border:1px solid #cbd5e8;border-radius:14px;background:#fff;color:#263957;font-weight:bold}
-.forgot-row{text-align:left;margin:12px 0}
-.forgot-row button{background:none;border:0;color:#1455b5;text-decoration:underline}
-.auth-message{text-align:center;color:#b02b36;font-size:13px;margin-top:12px;min-height:22px}
-.divider{text-align:center;color:#71809d;margin:15px}
-
-#platform{display:none}
-header{padding:16px 12px;background:#0b1c38;border-bottom:1px solid #c9a34d;text-align:center}
-.logo{color:#f2c76b;font-size:25px;font-weight:bold;margin-bottom:12px}
-.interface-box select{padding:9px;border-radius:10px;background:#142b50;color:white;border:1px solid #d5ae55}
-.logout-button,.back-button{margin-top:12px;padding:10px 15px;border:1px solid #d5ae55;border-radius:10px;background:#142b50;color:white}
-main{width:100%;max-width:850px;margin:auto;padding:15px}
-.page{
- width:100%;text-align:center;padding:24px 14px;background:#0b1933;
- border:1px solid #263e65;border-radius:18px;margin:15px auto
-}
-.page h2{color:#f2c76b}
-.primary-button,.secondary-button,.language-button,.skill-button{
- padding:14px;border:1px solid #d5ae55;border-radius:12px;
- color:white;background:#142b50;width:100%;margin:5px 0
-}
-.primary-button{background:linear-gradient(90deg,#ffdc69,#f5ae19);color:#182449;font-weight:bold;border:0}
-.secondary-button{background:#173b70}
-.language-grid,.skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:20px}
-.language-button{font-weight:bold}
-.language-button.selected{background:#9a712b;border-color:#ffe09a}
-.notice{color:#c7d4ea;line-height:1.8}
-.progress{height:9px;background:#263e65;border-radius:20px;overflow:hidden;margin:18px 0}
-.progress div{height:100%;width:0;background:#f2c76b;transition:.3s}
-.test-card{background:#071329;border:1px solid #344d70;border-radius:14px;padding:17px;margin-top:15px}
-.test-card h3{color:#f2c76b}
-.big-number{font-size:35px;color:#ffdc79;font-weight:bold;margin:12px}
-.status{min-height:35px;color:#c7d4ea;line-height:1.7;margin:12px 0}
-.timer{font-size:34px;color:#ffdc79;font-weight:bold;margin:12px}
-.mic-button{border:0;border-radius:50%;width:85px;height:85px;background:#d83d54;color:white;font-size:34px;box-shadow:0 5px 18px #0006;margin:12px}
-.mic-button:disabled{opacity:.5}
-.image-scene{width:100%;max-width:500px;height:260px;margin:15px auto;border-radius:14px;overflow:hidden;background:#b8e4ff}
-.image-scene svg{width:100%;height:100%;display:block}
-.result-level{font-size:50px;color:#ffdc79;font-weight:bold;margin:15px}
-.learn-page,.simple-page{display:none}
-.learn-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
-.skill-button{min-height:90px;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-.skill-button span{font-size:27px}
-.skill-button.active{background:#9a712b}
-.lesson-area{margin-top:24px;padding:16px;background:#071329;border:1px solid #344d70;border-radius:14px;text-align:start}
-.lesson-area h3{text-align:center;color:#f2c76b}
-.lesson-button{display:block;width:100%;text-align:start;margin:10px 0;padding:13px;background:#142b50;color:#fff;border:1px solid #344d70;border-radius:10px}
-.lesson-button small{display:block;color:#c2cce0;margin-top:5px}
-.bottom-nav{position:fixed;z-index:30;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:#091a35;border-top:1px solid #d5ae55}
-.bottom-nav button{border:0;border-radius:10px;background:transparent;color:#c7d4ea;padding:7px 2px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px}
-.bottom-nav button span{font-size:20px}
-.bottom-nav button.active{background:#173b70;color:#ffdc79}
-#answer-preview{white-space:pre-wrap;overflow-wrap:anywhere;color:#d6e5ff}
-@media(max-width:360px){.auth-card{padding:18px 13px}.image-scene{height:210px}}
 </style>
 </head>
-
 <body>
 
-<!-- تسجيل الدخول وإنشاء الحساب -->
-<section class="auth-page" id="auth-page">
- <div class="auth-top">
-  <div class="auth-logo">ALMONTA<span>Λ</span>ZEM</div>
-  <div>🌍 Learn • Translate • Connect</div>
- </div>
-
- <div class="auth-card">
-  <h1>مرحباً بك في</h1>
-  <h1>ALMONTAΛZEM</h1>
-  <p class="subtitle">منصتك لتعلم اللغات والترجمة بسهولة</p>
-
-  <div class="auth-tabs">
-   <button class="auth-tab active" id="signup-tab" onclick="setAuthMode('signup')">إنشاء حساب</button>
-   <button class="auth-tab" id="login-tab" onclick="setAuthMode('login')">تسجيل الدخول</button>
-  </div>
-
-  <form id="auth-form" onsubmit="submitAuth(event)">
-   <div class="auth-field" id="name-field">
-    <label>الاسم</label>
-    <input id="user-name" type="text" placeholder="اكتب اسمك">
-   </div>
-   <div class="auth-field">
-    <label>البريد الإلكتروني</label>
-    <input id="user-email" type="email" required placeholder="example@email.com">
-   </div>
-   <div class="auth-field">
-    <label>كلمة المرور</label>
-    <input id="user-password" type="password" required minlength="6" placeholder="كلمة المرور">
-   </div>
-   <div class="forgot-row hidden" id="forgot-row">
-    <button type="button" onclick="forgotPassword()">هل نسيت كلمة المرور؟</button>
-   </div>
-   <button class="primary-auth" id="submit-auth">إنشاء حساب</button>
-  </form>
-
-  <div class="divider">أو</div>
-  <button class="google-auth" onclick="googleSignIn()">🌐 التسجيل عبر Google</button>
-  <div class="auth-message" id="auth-message"></div>
- </div>
-</section>
-
-<!-- المنصة -->
-<div id="platform">
 <header>
  <div class="logo">ALMONTAΛZEM</div>
- <div class="interface-box">
-  <label>🌐 Interface Language </label>
-  <select id="interfaceLanguage">
-   <option value="ar">العربية</option>
-   <option value="en">English</option>
-  </select>
- </div>
- <button class="logout-button" onclick="logout()">تسجيل الخروج</button>
+ <div class="small" id="userLabel">منصة تعلم اللغات</div>
 </header>
 
-<main>
-
-<!-- اختيار لغة التعلم -->
-<section class="page hidden" id="language-page">
- <h2>🌍 اختر لغة التعلم</h2>
- <p class="notice">اختار اللغة التي تريد تعلمها. لن تتمكن من دخول المنصة قبل إكمال اختبار تحديد المستوى.</p>
- <div class="language-grid">
-  <button class="language-button" onclick="chooseLanguage('English')">🇬🇧 English</button>
-  <button class="language-button" onclick="chooseLanguage('Spanish')">🇪🇸 Spanish</button>
-  <button class="language-button" onclick="chooseLanguage('French')">🇫🇷 French</button>
-  <button class="language-button" onclick="chooseLanguage('German')">🇩🇪 German</button>
-  <button class="language-button" onclick="chooseLanguage('Italian')">🇮🇹 Italian</button>
-  <button class="language-button" onclick="chooseLanguage('Arabic')">🇪🇬 Arabic</button>
-  <button class="language-button" onclick="chooseLanguage('Chinese')">🇨🇳 Chinese</button>
-  <button class="language-button" onclick="chooseLanguage('Japanese')">🇯🇵 Japanese</button>
-  <button class="language-button" onclick="chooseLanguage('Turkish')">🇹🇷 Turkish</button>
-  <button class="language-button" onclick="chooseLanguage('Russian')">🇷🇺 Russian</button>
+<section id="authPage" class="container">
+ <div class="card auth">
+  <h1>ALMONTAΛZEM</h1>
+  <p class="small" style="text-align:center">ابدأ رحلتك لتعلم لغات العالم</p>
+  <input id="email" type="email" placeholder="البريد الإلكتروني">
+  <input id="password" type="password" placeholder="كلمة المرور">
+  <button class="primary" onclick="login()">تسجيل الدخول</button>
+  <button class="secondary" onclick="signup()">إنشاء حساب جديد</button>
+  <button class="secondary" onclick="googleLogin()">الدخول باستخدام Google</button>
+  <button class="secondary" onclick="resetPassword()">نسيت كلمة المرور؟</button>
+  <p id="authMessage" class="small"></p>
  </div>
 </section>
 
-<!-- مقدمة الاختبار -->
-<section class="page hidden" id="test-intro">
- <h2>🎯 اختبار تحديد المستوى</h2>
- <p>لغة الاختبار: <strong id="test-language" style="color:#ffdc79"></strong></p>
- <div class="test-card">
-  <p class="notice">الاختبار يتكون من ثلاثة أجزاء:</p>
-  <p>🎧 الاستماع والتكرار: 3 جولات.</p>
-  <p>🖼️ مشاهدة صورة لمدة 10 ثوانٍ ثم وصفها لمدة 45 ثانية.</p>
-  <p>🎤 سؤال مكتوب والإجابة عليه بالصوت.</p>
- </div>
- <p class="notice">تأكد من السماح باستخدام الميكروفون في المتصفح.</p>
- <button class="primary-button" onclick="startTest()">ابدأ الاختبار</button>
-</section>
-
-<!-- اختبار الاستماع -->
-<section class="page hidden" id="listening-test">
- <h2>🎧 اختبار الاستماع والتكرار</h2>
- <div class="progress"><div id="test-progress"></div></div>
- <p id="round-label">الجولة 1 من 3</p>
- <div class="test-card">
-  <h3>استمع إلى الجملة</h3>
-  <p class="notice">اضغط على زر الاستماع، ثم كرر الجملة باستخدام الميكروفون.</p>
-  <button class="secondary-button" onclick="playPhrase()">🔊 استمع للجملة</button>
-  <div class="status" id="listen-status">اضغط للاستماع أولاً.</div>
-  <button class="mic-button" id="repeat-mic" onclick="recordRepeat()">🎤</button>
-  <p class="status" id="repeat-status">اضغط على الميكروفون وكرر الجملة.</p>
-  <p id="repeat-result"></p>
- </div>
- <button class="primary-button hidden" id="next-round" onclick="nextRound()">الجولة التالية ←</button>
-</section>
-
-<!-- اختبار الصورة -->
-<section class="page hidden" id="picture-test">
- <h2>🖼️ اختبار وصف الصورة</h2>
- <p class="notice">شاهد الصورة جيداً. أمامك 10 ثوانٍ.</p>
-
- <div class="image-scene" id="test-picture">
-  <svg viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg">
-   <rect width="500" height="260" fill="#9cdbff"/>
-   <circle cx="410" cy="48" r="30" fill="#ffda65"/>
-   <path d="M0 155 Q110 85 220 155 T500 140 V260 H0Z" fill="#66b66b"/>
-   <path d="M0 190 Q150 140 300 190 T500 175 V260 H0Z" fill="#3e9655"/>
-   <rect x="70" y="105" width="14" height="100" fill="#70452b"/>
-   <circle cx="77" cy="92" r="42" fill="#267b42"/>
-   <circle cx="48" cy="105" r="25" fill="#328c48"/>
-   <circle cx="105" cy="110" r="27" fill="#328c48"/>
-   <rect x="350" y="120" width="90" height="75" fill="#f4d7a0"/>
-   <path d="M335 125 L395 75 L455 125Z" fill="#b64e3f"/>
-   <rect x="382" y="150" width="25" height="45" fill="#70452b"/>
-   <rect x="360" y="138" width="18" height="18" fill="#74bce8"/>
-   <rect x="415" y="138" width="18" height="18" fill="#74bce8"/>
-   <path d="M0 220 Q150 200 260 220 T500 215" stroke="#e9d59b" stroke-width="8" fill="none"/>
-   <circle cx="190" cy="177" r="12" fill="#f2b78d"/>
-   <path d="M180 190 L200 190 L205 222 L175 222Z" fill="#315da4"/>
-   <path d="M180 220 L170 245 M200 220 L210 245" stroke="#28344b" stroke-width="7"/>
-  </svg>
- </div>
-
- <div class="timer" id="picture-timer">10</div>
- <p class="status" id="picture-status">ركز في تفاصيل الصورة.</p>
-
- <div id="describe-area" class="hidden">
-  <h3>🎤 صف الصورة باللغة التي اخترتها</h3>
-  <p class="notice">تحدث لمدة 45 ثانية.</p>
-  <div class="timer" id="describe-timer">45</div>
-  <button class="mic-button" id="describe-mic" onclick="startDescription()">🎤</button>
-  <p class="status" id="describe-status">اضغط على الميكروفون للبدء.</p>
+<section id="languagePage" class="container hidden">
+ <div class="card">
+  <h2>🌍 اختر اللغة التي تريد تعلمها</h2>
+  <p class="small">اختر اللغة للبدء في رحلتك التعليمية.</p>
+  <select id="languageSelect">
+   <option value="">اختر اللغة</option>
+   <option>English</option><option>Spanish</option>
+   <option>French</option><option>German</option>
+   <option>Italian</option><option>Arabic</option>
+   <option>Chinese</option><option>Japanese</option>
+   <option>Turkish</option><option>Russian</option>
+   <option>Portuguese</option><option>Korean</option>
+  </select>
+  <button class="primary" onclick="saveLanguage()">ابدأ التعلم</button>
  </div>
 </section>
 
-<!-- السؤال الصوتي -->
-<section class="page hidden" id="question-test">
- <h2>✍️ السؤال الأخير</h2>
- <div class="test-card">
-  <h3>أجب عن السؤال التالي بصوتك:</h3>
-  <p id="written-question" style="font-size:20px;color:#ffdc79;line-height:1.7"></p>
-  <p class="notice">استخدم الميكروفون للإجابة باللغة المختارة.</p>
-  <div class="timer" id="question-timer">45</div>
-  <button class="mic-button" id="question-mic" onclick="startQuestionAnswer()">🎤</button>
-  <p class="status" id="question-status">اضغط للبدء.</p>
-  <div id="answer-preview"></div>
+<main id="appPage" class="container hidden">
+ <div class="hero">
+  <p class="small">مرحباً بك في ALMONTAΛZEM</p>
+  <h1>رحلتك نحو إتقان اللغات تبدأ هنا 🚀</h1>
+  <p id="currentLanguage">اللغة: English</p>
+  <button class="primary" onclick="showPage('learn')">ابدأ التعلم</button>
  </div>
- <button class="primary-button hidden" id="finish-test" onclick="finishTest()">إنهاء الاختبار ومعرفة مستواي</button>
-</section>
-
-<!-- النتيجة -->
-<section class="page hidden" id="result-page">
- <h2>🏆 نتيجة اختبارك</h2>
- <p>تم الانتهاء من اختبار تحديد المستوى.</p>
- <div class="result-level" id="result-level">A1</div>
- <h3 id="result-name" style="color:#ffdc79"></h3>
- <p class="notice" id="result-description"></p>
- <button class="primary-button" onclick="enterPlatform()">دخول المنصة 🚀</button>
-</section>
-
-<!-- الصفحة الرئيسية -->
-<section class="page hidden" id="learn-page">
- <h2>📚 LEARN</h2>
- <p>لغة التعلم: <strong id="learn-language" style="color:#f2c76b"></strong></p>
- <p>مستواك: <strong id="learn-level" style="color:#f2c76b"></strong></p>
- <p>اختر مهارة للبدء في التعلم.</p>
- <div class="learn-skills">
-  <button class="skill-button active" onclick="showSkill('vocabulary',this)"><span>📚</span>Vocabulary</button>
-  <button class="skill-button" onclick="showSkill('grammar',this)"><span>📝</span>Grammar</button>
-  <button class="skill-button" onclick="showSkill('reading',this)"><span>📖</span>Reading</button>
-  <button class="skill-button" onclick="showSkill('listening',this)"><span>🎧</span>Listening</button>
-  <button class="skill-button" onclick="showSkill('writing',this)"><span>✍️</span>Writing</button>
-  <button class="skill-button" onclick="showSkill('speaking',this)"><span>🗣️</span>Speaking</button>
+ <div class="stats">
+  <div class="stat"><strong id="xp">0</strong><span class="small">نقاط XP</span></div>
+  <div class="stat"><strong id="streak">0</strong><span class="small">🔥 أيام متتالية</span></div>
+  <div class="stat"><strong id="completed">0</strong><span class="small">دروس مكتملة</span></div>
  </div>
- <div class="lesson-area">
-  <h3 id="lesson-title">Vocabulary Lessons</h3>
-  <div id="lesson-list"></div>
+ <h2 class="section-title">📊 تقدمك التعليمي</h2>
+ <div class="card">
+  <div class="word"><strong>هدفك اليومي</strong><span id="dailyText">0 / 20 XP</span></div>
+  <div class="progress" style="margin-top:14px"><div id="dailyProgress" style="width:0%"></div></div>
+  <p class="small" style="margin:12px 0 0">اجعل التعلم عادة يومية.</p>
  </div>
-</section>
-
-<section class="page simple-page hidden" id="review-page">
- <h2>🔄 Review</h2>
- <p>هنا ستظهر مراجعاتك ودروسك السابقة.</p>
-</section>
-
-<section class="page simple-page hidden" id="community-page">
- <h2>👥 Community</h2>
- <p>هنا ستظهر مساحة المجتمع والتواصل.</p>
-</section>
-
-<section class="page simple-page hidden" id="profile-page">
- <h2>👤 الملف الشخصي</h2>
- <p id="profile-name">المستخدم</p>
- <p id="profile-email"></p>
- <p id="profile-language"></p>
- <p id="profile-level"></p>
-</section>
-
+ <h2 class="section-title">📚 أقسام التعلم</h2>
+ <div class="skills">
+  <div class="skill" onclick="openSkill('Vocabulary')"><span>📖</span>المفردات</div>
+  <div class="skill" onclick="openSkill('Grammar')"><span>🧠</span>القواعد</div>
+  <div class="skill" onclick="openSkill('Reading')"><span>📚</span>القراءة</div>
+  <div class="skill" onclick="openSkill('Listening')"><span>🎧</span>الاستماع</div>
+  <div class="skill" onclick="openSkill('Writing')"><span>✍️</span>الكتابة</div>
+  <div class="skill" onclick="openSkill('Speaking')"><span>💬</span>المحادثة</div>
+ </div>
+ <h2 class="section-title">🏆 إنجازاتك</h2>
+ <div class="card">
+  <p>🎯 أول خطوة: أكمل أول درس لك.</p>
+  <p>🔥 الاستمرارية: حافظ على هدفك اليومي.</p>
+  <p>⭐ التقدم: اجمع نقاط الخبرة.</p>
+ </div>
 </main>
 
-<nav class="bottom-nav hidden" id="bottom-nav">
- <button class="active" onclick="showPage('learn-page',this)"><span>🏠</span>Home</button>
- <button onclick="showPage('review-page',this)"><span>🔄</span>Review</button>
- <button onclick="showPage('community-page',this)"><span>👥</span>Community</button>
- <button onclick="showPage('profile-page',this)"><span>👤</span>Profile</button>
+<div id="contentPage" class="container hidden"></div>
+
+<nav id="bottomNav" class="hidden">
+ <button class="active" onclick="showPage('home')"><span>🏠</span>الرئيسية</button>
+ <button onclick="showPage('learn')"><span>📚</span>التعلم</button>
+ <button onclick="showPage('review')"><span>🔁</span>المراجعة</button>
+ <button onclick="showPage('profile')"><span>👤</span>حسابي</button>
 </nav>
-</div>
 
 <script>
-let authMode="signup";
-let currentUser=null;
-let selectedLanguage="";
-let currentRound=0;
-let repeatScores=[];
-let descriptionText="";
-let answerText="";
-let recognition=null;
-let descriptionTimer=null;
-let questionTimer=null;
-let pictureTimer=null;
-let pictureSeconds=10;
-let descriptionSeconds=45;
-let questionSeconds=45;
-let currentPhrase="";
-let listened=false;
-let answeredQuestion=false;
+window.platformData={
+ language:"",xp:0,streak:0,completed:0,
+ savedWords:[],doneLessons:[],dailyXP:0,
+ lastVisit:new Date().toDateString(),level:"A1"
+};
+window.currentUser=null;
 
-const languages={
- English:{code:"en-US",phrases:[
-  "Hello, how are you today?",
-  "I like learning new languages.",
-  "The weather is beautiful this morning."
- ],question:"Tell me about yourself and why you want to learn this language."},
- Spanish:{code:"es-ES",phrases:[
-  "Hola, ¿cómo estás hoy?",
-  "Me gusta aprender nuevos idiomas.",
-  "El tiempo es muy bonito esta mañana."
- ],question:"Háblame de ti y explica por qué quieres aprender este idioma."},
- French:{code:"fr-FR",phrases:[
-  "Bonjour, comment allez-vous aujourd'hui ?",
-  "J'aime apprendre de nouvelles langues.",
-  "Le temps est très beau ce matin."
- ],question:"Parlez-moi de vous et expliquez pourquoi vous voulez apprendre cette langue."},
- German:{code:"de-DE",phrases:[
-  "Hallo, wie geht es dir heute?",
-  "Ich lerne gerne neue Sprachen.",
-  "Das Wetter ist heute Morgen sehr schön."
- ],question:"Erzählen Sie mir von sich und warum Sie diese Sprache lernen möchten."},
- Italian:{code:"it-IT",phrases:[
-  "Ciao, come stai oggi?",
-  "Mi piace imparare nuove lingue.",
-  "Il tempo è molto bello questa mattina."
- ],question:"Parlami di te e spiegami perché vuoi imparare questa lingua."},
- Arabic:{code:"ar-EG",phrases:[
-  "مرحباً، كيف حالك اليوم؟",
-  "أنا أحب تعلم اللغات الجديدة.",
-  "الطقس جميل جداً هذا الصباح."
- ],question:"تحدث عن نفسك ولماذا تريد تعلم هذه اللغة."},
- Chinese:{code:"zh-CN",phrases:[
-  "你好，你今天好吗？",
-  "我喜欢学习新的语言。",
-  "今天早上的天气很好。"
- ],question:"请介绍一下你自己，并说说你为什么想学习这门语言。"},
- Japanese:{code:"ja-JP",phrases:[
-  "こんにちは、今日は元気ですか？",
-  "私は新しい言語を学ぶのが好きです。",
-  "今朝はとても良い天気です。"
- ],question:"自己紹介をして、この言語を学びたい理由を話してください。"},
- Turkish:{code:"tr-TR",phrases:[
-  "Merhaba, bugün nasılsın?",
-  "Yeni diller öğrenmeyi seviyorum.",
-  "Bu sabah hava çok güzel."
- ],question:"Kendinden bahset ve bu dili neden öğrenmek istediğini anlat."},
- Russian:{code:"ru-RU",phrases:[
-  "Привет, как дела сегодня?",
-  "Мне нравится изучать новые языки.",
-  "Сегодня утром очень хорошая погода."
- ],question:"Расскажите о себе и о том, почему вы хотите изучать этот язык."}
+const lessons={
+ Vocabulary:[
+  {title:"Greetings",words:[["Hello","مرحباً"],["Good morning","صباح الخير"],["Goodbye","إلى اللقاء"],["Thank you","شكراً"]]},
+  {title:"Daily words",words:[["Book","كتاب"],["Water","ماء"],["House","منزل"],["Friend","صديق"]]}
+ ],
+ Grammar:[
+  {title:"Verb to be",words:[["I am","أنا أكون"],["You are","أنت تكون"],["He is","هو يكون"],["She is","هي تكون"]]}
+ ],
+ Reading:[
+  {title:"Simple reading",words:[["I am a student.","أنا طالب."],["I live in Egypt.","أنا أعيش في مصر."]]}
+ ],
+ Listening:[
+  {title:"Listening practice",words:[["Hello, how are you?","مرحباً، كيف حالك؟"],["I am fine, thank you.","أنا بخير، شكراً لك."]]}
+ ],
+ Writing:[
+  {title:"Build sentences",words:[["My name is Ahmed.","اسمي أحمد."],["I love learning.","أنا أحب التعلم."]]}
+ ],
+ Speaking:[
+  {title:"Useful expressions",words:[["Nice to meet you.","سعيد بلقائك."],["See you later.","أراك لاحقاً."]]}
+ ]
 };
 
-const skillLessons={
- vocabulary:["Basic Words","Everyday Vocabulary","People and Places","Food and Daily Life"],
- grammar:["Basic Grammar","Sentence Structure","Verbs and Tenses","Questions and Negatives"],
- reading:["Short Reading Texts","Understanding Main Ideas","Reading for Details"],
- listening:["Listening to Words","Short Conversations","Understanding Dialogues"],
- writing:["Writing Basic Sentences","Building Paragraphs","Everyday Messages"],
- speaking:["Introducing Yourself","Daily Conversations","Asking and Answering Questions"]
-};
-const skillTitles={
- vocabulary:"Vocabulary Lessons",grammar:"Grammar Lessons",
- reading:"Reading Lessons",listening:"Listening Lessons",
- writing:"Writing Lessons",speaking:"Speaking Lessons"
-};
+const quizQuestions=[
+ {q:"What does Hello mean?",a:["مرحباً","شكراً","وداعاً"],correct:0},
+ {q:"What does Book mean?",a:["قلم","كتاب","منزل"],correct:1},
+ {q:"Choose the correct sentence:",a:["I am student","I is a student","I am a student"],correct:2},
+ {q:"What does Water mean?",a:["ماء","طعام","مدرسة"],correct:0},
+ {q:"What does Goodbye mean?",a:["صباح الخير","إلى اللقاء","من فضلك"],correct:1}
+];
 
-function setAuthMode(mode){
- authMode=mode;
- let signup=mode==="signup";
- document.getElementById("signup-tab").classList.toggle("active",signup);
- document.getElementById("login-tab").classList.toggle("active",!signup);
- document.getElementById("name-field").classList.toggle("hidden",!signup);
- document.getElementById("forgot-row").classList.toggle("hidden",signup);
- document.getElementById("submit-auth").textContent=signup?"إنشاء حساب":"تسجيل الدخول";
- document.getElementById("auth-message").textContent="";
+function dataKey(){
+ return "almontazem_data_"+(window.currentUser?.uid||"guest");
 }
-function showAuthMessage(message,success=false){
- let box=document.getElementById("auth-message");
- box.style.color=success?"#187443":"#b02b36";
- box.textContent=message;
+function saveData(){
+ localStorage.setItem(dataKey(),JSON.stringify(platformData));
 }
-function hideAllPages(){
- document.querySelectorAll("#platform main .page").forEach(p=>p.classList.add("hidden"));
-}
-function showOnly(id){
- hideAllPages();
- document.getElementById(id).classList.remove("hidden");
- window.scrollTo({top:0,behavior:"smooth"});
-}
-function storageKey(){
- return currentUser?"ALMONTAZEM_TEST_"+currentUser.uid:"";
-}
-function getSavedResult(){
+function loadData(){
  try{
-  return JSON.parse(localStorage.getItem(storageKey())||"null");
- }catch(e){return null}
+  const saved=localStorage.getItem(dataKey());
+  if(saved) platformData={...platformData,...JSON.parse(saved)};
+ }catch(e){console.error(e)}
+ updateStats();
 }
-function saveResult(data){
- try{localStorage.setItem(storageKey(),JSON.stringify(data))}
- catch(e){alert("تعذر حفظ النتيجة على هذا الجهاز.");}
+function updateStats(){
+ document.getElementById("xp").textContent=platformData.xp;
+ document.getElementById("streak").textContent=platformData.streak;
+ document.getElementById("completed").textContent=platformData.completed;
+ document.getElementById("dailyText").textContent=platformData.dailyXP+" / 20 XP";
+ document.getElementById("dailyProgress").style.width=Math.min(100,platformData.dailyXP/20*100)+"%";
+ document.getElementById("currentLanguage").textContent="اللغة: "+platformData.language+" | المستوى: "+platformData.level;
 }
-function openUserArea(user){
- currentUser=user;
- document.getElementById("auth-page").style.display="none";
- document.getElementById("platform").style.display="block";
- let saved=getSavedResult();
-
- if(saved&&saved.language&&saved.level){
-  selectedLanguage=saved.language;
-  openLearn(saved);
- }else{
-  document.getElementById("bottom-nav").classList.add("hidden");
-  showOnly("language-page");
+function addXP(amount){
+ platformData.xp+=amount;
+ platformData.dailyXP+=amount;
+ saveData();updateStats();
+}
+function showPage(page){
+ document.getElementById("appPage").classList.add("hidden");
+ document.getElementById("contentPage").classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(page==="home"){
+  document.getElementById("contentPage").classList.add("hidden");
+  document.getElementById("appPage").classList.remove("hidden");
+  document.querySelectorAll("nav button")[0].classList.add("active");return;
+ }
+ if(page==="learn"){
+  document.getElementById("contentPage").innerHTML=`
+   <h2>📚 مكتبة التعلم</h2>
+   <p class="small">اختر المهارة التي تريد تطويرها.</p>
+   <div class="skills">
+   ${["Vocabulary","Grammar","Reading","Listening","Writing","Speaking"].map((s,i)=>`
+    <div class="skill" onclick="openSkill('${s}')">
+    <span>${["📖","🧠","📚","🎧","✍️","💬"][i]}</span>${s}</div>`).join("")}
+   </div>
+   <div class="card"><h3>📝 اختبار سريع</h3>
+   <p class="small">اختبر معلوماتك في خمس أسئلة.</p>
+   <button class="primary" onclick="startQuiz()">ابدأ الاختبار</button></div>`;
+  document.querySelectorAll("nav button")[1].classList.add("active");return;
+ }
+ if(page==="review"){
+  renderSavedWords();
+  document.querySelectorAll("nav button")[2].classList.add("active");return;
+ }
+ if(page==="profile"){
+  renderProfile();
+  document.querySelectorAll("nav button")[3].classList.add("active");return;
  }
 }
-function chooseLanguage(language){
- selectedLanguage=language;
- document.getElementById("test-language").textContent=language;
- showOnly("test-intro");
-}
-function startTest(){
- currentRound=0;
- repeatScores=[];
- descriptionText="";
- answerText="";
- listened=false;
- answeredQuestion=false;
- showOnly("listening-test");
- loadRound();
-}
-function loadRound(){
- let data=languages[selectedLanguage];
- currentPhrase=data.phrases[currentRound];
- document.getElementById("round-label").textContent="الجولة "+(currentRound+1)+" من 3";
- document.getElementById("test-progress").style.width=(currentRound/5*100)+"%";
- document.getElementById("listen-status").textContent="اضغط للاستماع إلى الجملة.";
- document.getElementById("repeat-status").textContent="كرر الجملة بعد الاستماع.";
- document.getElementById("repeat-result").textContent="";
- document.getElementById("next-round").classList.add("hidden");
- document.getElementById("repeat-mic").disabled=false;
-}
-function playPhrase(){
- if(!("speechSynthesis" in window)){
-  document.getElementById("listen-status").textContent="المتصفح لا يدعم تشغيل الصوت.";
-  return;
- }
- speechSynthesis.cancel();
- let utterance=new SpeechSynthesisUtterance(currentPhrase);
- utterance.lang=languages[selectedLanguage].code;
- utterance.rate=.85;
- utterance.onend=()=>{listened=true;document.getElementById("listen-status").textContent="انتهى الاستماع. كرر الجملة الآن."};
- speechSynthesis.speak(utterance);
-}
-function createRecognition(){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR)return null;
- let r=new SR();
- r.lang=languages[selectedLanguage].code;
- r.interimResults=false;
- r.continuous=false;
- return r;
-}
-function recordRepeat(){
- if(!listened){
-  document.getElementById("repeat-status").textContent="استمع للجملة أولاً.";
-  return;
- }
- let r=createRecognition();
- if(!r){
-  document.getElementById("repeat-status").textContent="متصفحك لا يدعم التعرف على الكلام. جرّب Chrome.";
-  return;
- }
- recognition=r;
- let button=document.getElementById("repeat-mic");
- button.disabled=true;
- document.getElementById("repeat-status").textContent="🎤 جاري الاستماع...";
- r.onresult=(event)=>{
-  let said=event.results[0][0].transcript||"";
-  let score=similarity(currentPhrase,said);
-  repeatScores[currentRound]=score;
-  document.getElementById("repeat-result").textContent="ما تم التعرف عليه: "+said;
-  document.getElementById("repeat-status").textContent="تم تسجيل إجابتك.";
- };
- r.onerror=(event)=>{
-  document.getElementById("repeat-status").textContent="لم يتم تسجيل الصوت. حاول مرة أخرى. "+event.error;
-  button.disabled=false;
- };
- r.onend=()=>{
-  button.disabled=false;
-  if(repeatScores[currentRound]!==undefined){
-   document.getElementById("next-round").classList.remove("hidden");
-  }
- };
- try{r.start()}catch(e){button.disabled=false}
-}
-function similarity(a,b){
- let x=normalize(a),y=normalize(b);
- if(!x.length||!y.length)return 0;
- let matrix=Array.from({length:y.length+1},()=>[]);
- for(let i=0;i<=y.length;i++)matrix[i][0]=i;
- for(let j=0;j<=x.length;j++)matrix[0][j]=j;
- for(let i=1;i<=y.length;i++){
-  for(let j=1;j<=x.length;j++){
-   matrix[i][j]=Math.min(
-    matrix[i-1][j]+1,
-    matrix[i][j-1]+1,
-    matrix[i-1][j-1]+(y[i-1]===x[j-1]?0:1)
-   );
-  }
- }
- return Math.max(0,Math.round((1-matrix[y.length][x.length]/Math.max(x.length,y.length))*100));
-}
-function normalize(s){
- return String(s).toLowerCase().replace(/[.,!?؟،؛:]/g,"").replace(/\s+/g," ").trim();
-}
-function nextRound(){
- if(currentRound<2){
-  currentRound++;
-  loadRound();
- }else{
-  document.getElementById("test-progress").style.width="60%";
-  beginPictureTest();
- }
-}
-function beginPictureTest(){
- showOnly("picture-test");
- pictureSeconds=10;
- document.getElementById("picture-timer").textContent=10;
- document.getElementById("describe-area").classList.add("hidden");
- document.getElementById("picture-status").textContent="ركز في تفاصيل الصورة.";
- clearInterval(pictureTimer);
- pictureTimer=setInterval(()=>{
-  pictureSeconds--;
-  document.getElementById("picture-timer").textContent=pictureSeconds;
-  if(pictureSeconds<=0){
-   clearInterval(pictureTimer);
-   document.getElementById("picture-status").textContent="انتهى وقت مشاهدة الصورة.";
-   document.getElementById("describe-area").classList.remove("hidden");
-  }
- },1000);
-}
-function startDescription(){
- let r=createRecognition();
- if(!r){
-  document.getElementById("describe-status").textContent="متصفحك لا يدعم التعرف على الكلام. استخدم Chrome.";
-  return;
- }
- if(descriptionTimer)clearInterval(descriptionTimer);
- recognition=r;
- descriptionText="";
- descriptionSeconds=45;
- document.getElementById("describe-mic").disabled=true;
- document.getElementById("describe-status").textContent="🎤 تحدث الآن عن الصورة.";
- r.continuous=true;
- r.interimResults=true;
- r.onresult=(event)=>{
-  for(let i=event.resultIndex;i<event.results.length;i++){
-   let text=event.results[i][0].transcript;
-   if(event.results[i].isFinal)descriptionText+=" "+text;
-  }
- };
- r.onerror=(event)=>{
-  document.getElementById("describe-status").textContent="حدثت مشكلة في التسجيل: "+event.error;
- };
- try{r.start()}catch(e){}
- descriptionSeconds=45;
- document.getElementById("describe-timer").textContent=45;
- descriptionTimer=setInterval(()=>{
-  descriptionSeconds--;
-  document.getElementById("describe-timer").textContent=descriptionSeconds;
-  if(descriptionSeconds<=0){
-   clearInterval(descriptionTimer);
-   try{r.stop()}catch(e){}
-   document.getElementById("describe-mic").disabled=false;
-   document.getElementById("describe-status").textContent="انتهى وقت الوصف.";
-   setTimeout(showQuestion,800);
-  }
- },1000);
-}
-function showQuestion(){
- showOnly("question-test");
- document.getElementById("written-question").textContent=languages[selectedLanguage].question;
- document.getElementById("question-status").textContent="اضغط على الميكروفون للإجابة.";
- document.getElementById("finish-test").classList.add("hidden");
- document.getElementById("test-progress").style.width="80%";
-}
-function startQuestionAnswer(){
- let r=createRecognition();
- if(!r){
-  document.getElementById("question-status").textContent="متصفحك لا يدعم التعرف على الكلام. استخدم Chrome.";
-  return;
- }
- if(questionTimer)clearInterval(questionTimer);
- recognition=r;
- answerText="";
- questionSeconds=45;
- document.getElementById("question-mic").disabled=true;
- document.getElementById("question-status").textContent="🎤 تحدث الآن.";
- document.getElementById("answer-preview").textContent="";
- r.continuous=true;
- r.interimResults=true;
- r.onresult=(event)=>{
-  let partial="";
-  for(let i=event.resultIndex;i<event.results.length;i++){
-   let text=event.results[i][0].transcript;
-   if(event.results[i].isFinal)answerText+=" "+text;
-   else partial+=" "+text;
-  }
-  document.getElementById("answer-preview").textContent=answerText+partial;
- };
- r.onerror=(event)=>{
-  document.getElementById("question-status").textContent="حدثت مشكلة في التسجيل: "+event.error;
- };
- try{r.start()}catch(e){}
- document.getElementById("question-timer").textContent=45;
- questionTimer=setInterval(()=>{
-  questionSeconds--;
-  document.getElementById("question-timer").textContent=questionSeconds;
-  if(questionSeconds<=0){
-   clearInterval(questionTimer);
-   try{r.stop()}catch(e){}
-   document.getElementById("question-mic").disabled=false;
-   answeredQuestion=true;
-   document.getElementById("question-status").textContent="انتهى وقت الإجابة.";
-   document.getElementById("finish-test").classList.remove("hidden");
-  }
- },1000);
-}
-function estimateLevel(){
- let repeat=repeatScores.length?repeatScores.reduce((a,b)=>a+b,0)/repeatScores.length:0;
- let words=(descriptionText+" "+answerText).trim().split(/\s+/).filter(Boolean);
- let count=words.length;
- let sentences=(descriptionText.match(/[.!?؟]/g)||[]).length;
- let combined=(descriptionText+" "+answerText).toLowerCase();
- let connectors=["and","but","because","so","although","however","y","pero","porque","et","mais","parce que","und","aber","weil"];
- let connectorCount=connectors.filter(w=>combined.includes(w)).length;
- let speechScore=Math.min(100,count*1.5+sentences*4+connectorCount*5);
- let score=repeat*.4+speechScore*.6;
- let level,name,description;
- if(score<15){level="A1";name="Beginner";description="بداية جيدة. ابدأ بالأساسيات والكلمات والجمل البسيطة."}
- else if(score<28){level="A2";name="Elementary";description="لديك بعض الأساسيات. تحتاج إلى توسيع المفردات والتدرب على المحادثات."}
- else if(score<43){level="B1";name="Intermediate";description="يمكنك التعبير عن بعض الأفكار. استمر في تطوير القواعد والمحادثة."}
- else if(score<58){level="B2";name="Upper Intermediate";description="لديك قدرة جيدة على التعبير. ركز على الطلاقة والتفاصيل."}
- else if(score<75){level="C1";name="Advanced";description="نتيجتك تشير إلى أداء متقدم مبدئيًا. تحتاج إلى اختبار أعمق للتأكد."}
- else{level="C2";name="Proficiency";description="نتيجتك مرتفعة في هذا الاختبار المبدئي. يلزم تقييم أكثر شمولاً للتأكد من المستوى."}
- return {level,name,description,score:Math.round(score),repeat:Math.round(repeat),words:count};
-}
-function finishTest(){
- let result=estimateLevel();
- let data={
-  language:selectedLanguage,
-  level:result.level,
-  levelName:result.name,
-  description:result.description,
-  score:result.score,
-  date:new Date().toISOString()
- };
- saveResult(data);
- document.getElementById("result-level").textContent=result.level;
- document.getElementById("result-name").textContent=result.name;
- document.getElementById("result-description").textContent=result.description;
- document.getElementById("test-progress").style.width="100%";
- showOnly("result-page");
-}
-function enterPlatform(){
- let saved=getSavedResult();
- if(!saved){showOnly("language-page");return}
- openLearn(saved);
-}
-function openLearn(saved){
- selectedLanguage=saved.language;
- document.getElementById("learn-language").textContent=saved.language;
- document.getElementById("learn-level").textContent=saved.level+" - "+saved.levelName;
- document.getElementById("profile-name").textContent=currentUser.displayName||"مستخدم ALMONTAZEM";
- document.getElementById("profile-email").textContent=currentUser.email||"";
- document.getElementById("profile-language").textContent="لغة التعلم: "+saved.language;
- document.getElementById("profile-level").textContent="المستوى: "+saved.level;
- document.getElementById("bottom-nav").classList.remove("hidden");
- showOnly("learn-page");
- showSkill("vocabulary",document.querySelector(".skill-button"));
-}
-function showSkill(skill,button){
- document.querySelectorAll(".skill-button").forEach(b=>b.classList.remove("active"));
- if(button)button.classList.add("active");
- document.getElementById("lesson-title").textContent=skillTitles[skill];
- let list=document.getElementById("lesson-list");
- list.innerHTML="";
- skillLessons[skill].forEach((lesson,index)=>{
-  let item=document.createElement("button");
-  item.className="lesson-button";
-  item.textContent="Lesson "+(index+1)+": "+lesson;
-  let small=document.createElement("small");
-  small.textContent=selectedLanguage;
-  item.appendChild(small);
-  item.onclick=()=>alert("سيتم إضافة محتوى الدرس في مرحلة بناء الدروس.");
-  list.appendChild(item);
+function openSkill(skill){
+ const items=lessons[skill]||[];
+ let html=`<button class="secondary" onclick="showPage('learn')">← رجوع</button><h2>📘 ${skill}</h2>`;
+ items.forEach((lesson,i)=>{
+  const done=platformData.doneLessons.includes(skill+"_"+i);
+  html+=`<div class="card"><h3>${lesson.title}</h3>
+   <p class="small">${lesson.words.length} عناصر تعليمية ${done?" • مكتمل ✓":""}</p>
+   <button class="primary" onclick="openLesson('${skill}',${i})">افتح الدرس</button></div>`;
  });
+ document.getElementById("appPage").classList.add("hidden");
+ document.getElementById("contentPage").classList.remove("hidden");
+ document.getElementById("contentPage").innerHTML=html;
 }
-function showPage(id,button){
- document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));
- if(button)button.classList.add("active");
- showOnly(id);
+function openLesson(skill,index){
+ const lesson=lessons[skill][index];
+ let html=`<button class="secondary" onclick="openSkill('${skill}')">← رجوع</button>
+ <h2>${lesson.title}</h2><p class="small">تعلم الكلمات والجمل التالية.</p>`;
+ lesson.words.forEach(w=>{
+  const saved=platformData.savedWords.some(x=>x[0]===w[0]);
+  html+=`<div class="card word"><div><h3>${w[0]}</h3><p class="small">${w[1]}</p></div>
+   <button class="secondary" onclick="toggleWord('${encodeURIComponent(w[0])}','${encodeURIComponent(w[1])}');openLesson('${skill}',${index})">${saved?"★":"☆"}</button></div>`;
+ });
+ const done=platformData.doneLessons.includes(skill+"_"+index);
+ html+=done?`<div class="notice">أكملت هذا الدرس بالفعل.</div>`:
+ `<button class="primary" onclick="completeLesson('${skill}',${index})">أنهيت الدرس +10 XP</button>`;
+ document.getElementById("contentPage").innerHTML=html;
+}
+function completeLesson(skill,index){
+ const id=skill+"_"+index;
+ if(!platformData.doneLessons.includes(id)){
+  platformData.doneLessons.push(id);
+  platformData.completed++;
+  addXP(10);
+ }
+ alert("أحسنت! تم تسجيل إكمال الدرس ⭐");
+ showPage("learn");
+}
+function toggleWord(word,meaning){
+ word=decodeURIComponent(word);meaning=decodeURIComponent(meaning);
+ const i=platformData.savedWords.findIndex(x=>x[0]===word);
+ if(i>=0)platformData.savedWords.splice(i,1);
+ else platformData.savedWords.push([word,meaning]);
+ saveData();
+}
+function renderSavedWords(){
+ let html=`<h2>🔁 الكلمات المحفوظة</h2><p class="small">راجع الكلمات التي حفظتها أثناء الدروس.</p>`;
+ if(!platformData.savedWords.length){
+  html+=`<div class="card">لم تحفظ أي كلمات بعد. ابدأ درساً واحفظ الكلمات المهمة.</div>`;
+ }else{
+  platformData.savedWords.forEach(w=>{
+   html+=`<div class="card word"><div><h3>${w[0]}</h3><p class="small">${w[1]}</p></div>
+   <button class="secondary" onclick="toggleWord('${encodeURIComponent(w[0])}','${encodeURIComponent(w[1])}');renderSavedWords()">حذف</button></div>`;
+  });
+ }
+ document.getElementById("contentPage").innerHTML=html;
+}
+let quizIndex=0,quizScore=0;
+function startQuiz(){quizIndex=0;quizScore=0;showQuizQuestion()}
+function showQuizQuestion(){
+ const q=quizQuestions[quizIndex];
+ if(!q){
+  document.getElementById("contentPage").innerHTML=`
+   <div class="card"><h2>🏆 انتهى الاختبار!</h2>
+   <h1>${quizScore} / ${quizQuestions.length}</h1><p>نتيجتك في الاختبار</p>
+   <button class="primary" onclick="addXP(${quizScore*2});showPage('learn')">إنهاء والحصول على النقاط</button></div>`;
+  return;
+ }
+ document.getElementById("contentPage").innerHTML=`
+  <div class="card"><p class="small">السؤال ${quizIndex+1} من ${quizQuestions.length}</p>
+  <h2>${q.q}</h2>
+  ${q.a.map((a,i)=>`<button class="secondary choice" onclick="answerQuiz(${i})">${a}</button>`).join("")}</div>`;
+}
+function answerQuiz(choice){
+ if(choice===quizQuestions[quizIndex].correct)quizScore++;
+ quizIndex++;showQuizQuestion();
+}
+function renderProfile(){
+ document.getElementById("contentPage").innerHTML=`
+ <h2>👤 حسابي</h2><div class="card"><h3>معلومات التعلم</h3>
+ <p>اللغة: ${platformData.language}</p><p>المستوى: ${platformData.level}</p>
+ <p>النقاط: ${platformData.xp} XP</p>
+ <label>تغيير المستوى</label>
+ <select id="levelSelect">${["A1","A2","B1","B2","C1","C2"].map(x=>`<option ${x===platformData.level?"selected":""}>${x}</option>`).join("")}</select>
+ <button class="primary" onclick="changeLevel()">حفظ المستوى</button>
+ <hr style="border-color:#ffffff20;margin:20px 0">
+ <button class="secondary" onclick="changeLanguage()">تغيير اللغة</button>
+ <button class="secondary" onclick="logout()">تسجيل الخروج</button></div>`;
+}
+function changeLevel(){
+ platformData.level=document.getElementById("levelSelect").value;
+ saveData();updateStats();alert("تم تحديث المستوى");renderProfile();
+}
+function changeLanguage(){
+ document.getElementById("appPage").classList.add("hidden");
+ document.getElementById("contentPage").classList.add("hidden");
+ document.getElementById("languagePage").classList.remove("hidden");
+}
+function saveLanguage(){
+ const lang=document.getElementById("languageSelect").value;
+ if(!lang){alert("اختر اللغة أولاً");return}
+ platformData.language=lang;
+ saveData();
+ document.getElementById("languagePage").classList.add("hidden");
+ document.getElementById("appPage").classList.remove("hidden");
+ document.getElementById("bottomNav").classList.remove("hidden");
+ updateStats();
+}
+function openApp(user){
+ window.currentUser=user;
+ document.getElementById("authPage").classList.add("hidden");
+ document.getElementById("userLabel").textContent=user.email||"حسابي";
+ loadData();
+ const today=new Date().toDateString();
+ if(platformData.lastVisit!==today){
+  const yesterday=new Date(Date.now()-86400000).toDateString();
+  platformData.streak=platformData.lastVisit===yesterday?platformData.streak+1:1;
+  platformData.dailyXP=0;
+  platformData.lastVisit=today;
+  saveData();
+ }
+ updateStats();
+ if(!platformData.language){
+  document.getElementById("languagePage").classList.remove("hidden");
+  document.getElementById("appPage").classList.add("hidden");
+  document.getElementById("bottomNav").classList.add("hidden");
+ }else{
+  document.getElementById("languagePage").classList.add("hidden");
+  document.getElementById("appPage").classList.remove("hidden");
+  document.getElementById("bottomNav").classList.remove("hidden");
+  showPage("home");
+ }
+}
+function showAuthMessage(message){
+ document.getElementById("authMessage").textContent=message;
 }
 </script>
 
@@ -739,11 +373,11 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase
 import {
  getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
  GoogleAuthProvider,signInWithRedirect,getRedirectResult,
- onAuthStateChanged,sendPasswordResetEmail,updateProfile,signOut
+ onAuthStateChanged,sendPasswordResetEmail,signOut
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 const firebaseConfig={
- apiKey:"AIzaSyA_6sf5f2m81AUhwcxegejZzJRGGrQDUMc",
+ apiKey:"AIzaSyA_6sf5f2m81AUhwcxegeJZRGGrQDUMc",
  authDomain:"almontazem.firebaseapp.com",
  projectId:"almontazem",
  storageBucket:"almontazem.firebasestorage.app",
@@ -754,91 +388,66 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 
-function readableAuthError(error){
- const code=error?.code||"";
- const messages={
-  "auth/email-already-in-use":"هذا البريد مسجل بالفعل. جرّب تسجيل الدخول.",
-  "auth/invalid-email":"البريد الإلكتروني غير صحيح.",
-  "auth/weak-password":"كلمة المرور ضعيفة. استخدم 6 أحرف على الأقل.",
-  "auth/invalid-credential":"البريد الإلكتروني أو كلمة المرور غير صحيحة.",
-  "auth/user-not-found":"لا يوجد حساب بهذا البريد.",
-  "auth/wrong-password":"كلمة المرور غير صحيحة.",
-  "auth/too-many-requests":"محاولات كثيرة. انتظر قليلاً.",
-  "auth/network-request-failed":"تحقق من اتصال الإنترنت.",
-  "auth/unauthorized-domain":"عنوان الموقع غير مضاف إلى Firebase.",
-  "auth/operation-not-allowed":"طريقة تسجيل الدخول غير مفعّلة."
- };
- return messages[code]||"حدث خطأ. تأكد من البيانات وحاول مرة أخرى.";
-}
-
-window.submitAuth=async function(event){
- event.preventDefault();
- const email=document.getElementById("user-email").value.trim();
- const password=document.getElementById("user-password").value;
- const name=document.getElementById("user-name").value.trim();
- const button=document.getElementById("submit-auth");
-
- if(window.authMode==="signup"&&!name){
-  showAuthMessage("من فضلك اكتب اسمك.");return;
- }
-
- button.disabled=true;
- button.textContent="جارٍ التنفيذ...";
+window.login=async function(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ if(!email||!password){showAuthMessage("اكتب البريد الإلكتروني وكلمة المرور.");return}
  try{
-  if(window.authMode==="signup"){
-   const result=await createUserWithEmailAndPassword(auth,email,password);
-   await updateProfile(result.user,{displayName:name});
-  }else{
-   await signInWithEmailAndPassword(auth,email,password);
-  }
- }catch(error){
-  showAuthMessage(readableAuthError(error));
- }finally{
-  button.disabled=false;
-  button.textContent=window.authMode==="signup"?"إنشاء حساب":"تسجيل الدخول";
- }
+  showAuthMessage("جارٍ تسجيل الدخول...");
+  await signInWithEmailAndPassword(auth,email,password);
+ }catch(e){showAuthMessage("تعذر تسجيل الدخول: "+e.message)}
 };
 
-window.authMode="signup";
-const oldSetAuthMode=window.setAuthMode;
-window.setAuthMode=function(mode){
- window.authMode=mode;
- oldSetAuthMode(mode);
+window.signup=async function(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ if(!email||!password){showAuthMessage("اكتب البريد الإلكتروني وكلمة المرور.");return}
+ if(password.length<6){showAuthMessage("كلمة المرور يجب أن تكون 6 أحرف على الأقل.");return}
+ try{
+  showAuthMessage("جارٍ إنشاء الحساب...");
+  await createUserWithEmailAndPassword(auth,email,password);
+ }catch(e){showAuthMessage("تعذر إنشاء الحساب: "+e.message)}
 };
 
-window.googleSignIn=async function(){
- const provider=new GoogleAuthProvider();
- provider.setCustomParameters({prompt:"select_account"});
- try{await signInWithRedirect(auth,provider)}
- catch(error){showAuthMessage(readableAuthError(error))}
+window.googleLogin=async function(){
+ try{
+  const provider=new GoogleAuthProvider();
+  await signInWithRedirect(auth,provider);
+ }catch(e){showAuthMessage("تعذر الدخول باستخدام Google: "+e.message)}
 };
 
-window.forgotPassword=async function(){
- const email=document.getElementById("user-email").value.trim();
+window.resetPassword=async function(){
+ const email=document.getElementById("email").value.trim();
  if(!email){showAuthMessage("اكتب بريدك الإلكتروني أولاً.");return}
  try{
   await sendPasswordResetEmail(auth,email);
-  showAuthMessage("تم إرسال رسالة إعادة تعيين كلمة المرور إذا كان البريد مسجلاً.",true);
- }catch(error){showAuthMessage(readableAuthError(error))}
+  showAuthMessage("تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك.");
+ }catch(e){showAuthMessage("تعذر إرسال الرابط: "+e.message)}
 };
 
 window.logout=async function(){
- try{await signOut(auth)}
- catch(error){showAuthMessage(readableAuthError(error))}
+ try{await signOut(auth)}catch(e){alert("تعذر تسجيل الخروج: "+e.message)}
 };
 
-getRedirectResult(auth).catch(error=>showAuthMessage(readableAuthError(error)));
+try{
+ await getRedirectResult(auth);
+}catch(e){
+ showAuthMessage("تعذر إكمال تسجيل Google: "+e.message);
+}
 
 onAuthStateChanged(auth,user=>{
  if(user){
-  openUserArea(user);
+  openApp(user);
  }else{
-  currentUser=null;
-  document.getElementById("platform").style.display="none";
-  document.getElementById("auth-page").style.display="block";
+  window.currentUser=null;
+  document.getElementById("authPage").classList.remove("hidden");
+  document.getElementById("languagePage").classList.add("hidden");
+  document.getElementById("appPage").classList.add("hidden");
+  document.getElementById("contentPage").classList.add("hidden");
+  document.getElementById("bottomNav").classList.add("hidden");
+  document.getElementById("userLabel").textContent="منصة تعلم اللغات";
  }
 });
 </script>
-
 </body>
 </html>
